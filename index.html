@@ -58,7 +58,7 @@
               <p class="bio-card__title">${person.Title}</p>
               <p class="bio-card__email"><a href="mailto:${person.Email}">${person.Email}</a></p>
               <hr class="bio-card__divider" />
-              <p class="bio-card__bio ${isPending ? 'pending' : ''}">${person.Bio}</p>
+              <p class="bio-card__bio ${isPending ? 'pending' : ''}">${person.Bio.replace(/\n\n/g, '<br><br>')}</p>
             </div>
           </div>
         `;
