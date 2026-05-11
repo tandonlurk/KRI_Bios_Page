@@ -3,9 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KRI Bios</title>
+  <title>KRI Leadership — Kostas Research Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <header id="site-header"></header>
+
+  <!-- Hero -->
+  <div class="bios-hero">
+    <div class="bios-hero__inner">
+      <span class="bios-hero__accent"></span>
+      <h1>KRI Leadership</h1>
+      <p>Meet the team driving research, operations, and innovation at the Kostas Research Institute.</p>
+    </div>
+  </div>
+
+  <!-- Bios grid -->
+  <div class="bios-section">
+    <div class="bios-grid" id="bios-grid"></div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="csv/leadership-data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    const PLACEHOLDER_SVG = `
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="30" r="18" fill="#aaa"/>
+        <ellipse cx="40" cy="72" rx="28" ry="18" fill="#aaa"/>
+      </svg>
+    `;
+
+    function renderBios() {
+      const grid = document.getElementById('bios-grid');
+      grid.innerHTML = window.LEADERSHIP_DATA.map(person => {
+        const isPending = person.Bio.trim().toLowerCase() === 'bio pending submission.';
+        const photoHtml = `
+          <div class="bio-card__photo-placeholder" aria-label="${person.Name} headshot placeholder">
+            ${PLACEHOLDER_SVG}
+          </div>
+        `;
+
+        return `
+          <div class="bio-card">
+            ${photoHtml}
+            <div class="bio-card__body">
+              <span class="bio-card__accent"></span>
+              <h2 class="bio-card__name">${person.Name}</h2>
+              <p class="bio-card__title">${person.Title}</p>
+              <p class="bio-card__email"><a href="mailto:${person.Email}">${person.Email}</a></p>
+              <hr class="bio-card__divider" />
+              <p class="bio-card__bio ${isPending ? 'pending' : ''}">${person.Bio}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderBios);
+  </script>
 
 </body>
 </html>

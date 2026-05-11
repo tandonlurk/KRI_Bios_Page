@@ -1,0 +1,151 @@
+/* ─── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Lato', sans-serif; color: #000; background: #fff; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── Brand Colors: Red #C8102E | Black #000 | White #fff ── */
+
+/* ── Header ─────────────────────────────────────────────── */
+.header-utility {
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header-utility__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header-utility a { display: inline-block; padding: 8px 14px; color: #fff; text-transform: uppercase; transition: background 0.15s; }
+.header-utility a:hover { background: #C8102E; }
+.header-wordmark { display: flex; align-items: center; padding: 6px 0; flex-shrink: 0; }
+.header-wordmark svg { height: 34px; width: auto; }
+.header-utility-links { display: flex; align-items: center; }
+.header-main { background: #fff; border-bottom: 3px solid #C8102E; }
+.header-main__inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: stretch; }
+.header-nav { display: flex; align-items: stretch; flex: 1; }
+.header-nav a {
+  display: flex; align-items: center; padding: 0 16px;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.02em;
+  text-transform: uppercase; color: #000;
+  border-bottom: 3px solid transparent; margin-bottom: -3px;
+  transition: color 0.15s, border-color 0.15s; white-space: nowrap;
+}
+.header-nav a:hover { color: #C8102E; border-bottom-color: #C8102E; }
+.header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; padding-left: 16px; }
+.header-actions__search { background: none; border: none; cursor: pointer; padding: 8px; color: #000; display: flex; align-items: center; }
+.header-actions__search:hover { color: #C8102E; }
+.header-actions__cta {
+  background: #C8102E; color: #fff !important; padding: 10px 20px !important;
+  font-size: 13px !important; font-weight: 700 !important; text-transform: uppercase !important;
+  letter-spacing: 0.05em !important; border: none; transition: background 0.15s !important;
+  border-bottom: none !important; margin-bottom: 0 !important;
+}
+.header-actions__cta:hover { background: #a00d23 !important; }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.bios-hero {
+  background: #0d0d0d;
+  padding: 56px 24px 52px;
+  position: relative;
+  overflow: hidden;
+}
+.bios-hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 340px; height: 340px;
+  border: 50px solid rgba(200,16,46,0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.bios-hero__inner { max-width: 1280px; margin: 0 auto; }
+.bios-hero__accent { display: block; width: 44px; height: 4px; background: #C8102E; margin-bottom: 16px; }
+.bios-hero h1 { font-size: 56px; font-weight: 900; color: #fff; line-height: 1.05; text-transform: uppercase; position: relative; z-index: 1; }
+.bios-hero p { font-size: 15px; color: #aaa; margin-top: 14px; max-width: 480px; line-height: 1.6; }
+
+/* ── Bios Grid ───────────────────────────────────────────── */
+.bios-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 72px 24px 96px;
+}
+.bios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* ── Bio Card ────────────────────────────────────────────── */
+.bio-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.bio-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+.bio-card__photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  background: #d0d0d0;
+}
+.bio-card__photo-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #d0d0d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bio-card__photo-placeholder svg { opacity: 0.35; }
+
+.bio-card__body { padding: 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.bio-card__accent { display: block; width: 28px; height: 3px; background: #C8102E; margin-bottom: 10px; }
+.bio-card__name { font-size: 20px; font-weight: 900; color: #000; line-height: 1.2; }
+.bio-card__title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C8102E; }
+.bio-card__email { font-size: 12px; color: #888; margin-top: 2px; }
+.bio-card__email a { color: #888; transition: color 0.15s; }
+.bio-card__email a:hover { color: #C8102E; }
+.bio-card__divider { border: none; border-top: 1px solid #e8e8e8; margin: 12px 0; }
+.bio-card__bio { font-size: 14px; line-height: 1.7; color: #555; flex: 1; }
+.bio-card__bio.pending { font-style: italic; color: #aaa; }
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer { background: #000; color: #fff; }
+.footer-top {
+  max-width: 1280px; margin: 0 auto; padding: 56px 24px 40px;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+}
+.footer-brand svg { height: 32px; width: auto; margin-bottom: 20px; }
+.footer-social { display: flex; gap: 12px; margin-top: 20px; }
+.footer-social a {
+  width: 36px; height: 36px; border: 1px solid #555;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; font-weight: 700;
+  transition: border-color 0.15s, background 0.15s;
+}
+.footer-social a:hover { border-color: #C8102E; background: #C8102E; }
+.footer-col h3 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #C8102E; margin-bottom: 16px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 14px; color: #ccc; transition: color 0.15s; }
+.footer-col ul li a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid #333; }
+.footer-bottom__inner {
+  max-width: 1280px; margin: 0 auto; padding: 20px 24px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 12px; color: #888; }
+.footer-bottom-links { display: flex; gap: 20px; }
+.footer-bottom-links a { font-size: 12px; color: #888; transition: color 0.15s; }
+.footer-bottom-links a:hover { color: #fff; }
